@@ -2,6 +2,8 @@
 letsencrypt_data
 library
 postgres
+cloudfront/config.json
 nginx/conf.d/immich.conf
+cloudfront/config.json
 *.crt
 *.key

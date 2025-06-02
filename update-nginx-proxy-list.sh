@@ -18,6 +18,8 @@ CLOUDFRONT_LIST=$(curl -s https://ip-ranges.amazonaws.com/ip-ranges.json \
   | jq '.prefixes[] | select(.service | contains("CLOUDFRONT")) | { ip_prefix: .ip_prefix }'
 )
 
+echo "-- Found $(echo $CLOUDFRONT_LIST | jq .ip_prefix | wc -l) IP prefixes..."
+
 FILE_CONTENT=$(echo "$FILE_HEADER" ; \
   echo $CLOUDFRONT_LIST \
   | jq -r .ip_prefix \
@@ -28,4 +30,4 @@ echo "$FILE_CONTENT" > "$FILE_LIST"
 
 popd > /dev/null
 
-echo "-- Done populating $FILE_LIST"
+echo "-- Entries in file: $(wc -l $FILE_LIST)"
