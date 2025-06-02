@@ -29,8 +29,8 @@ sudo cp host-cron.d-immich-nginx-certbot /etc/cron.d
 Initially Nginx uses a self-signed cert, great for local tests but not good for public Internet traffic.
 
 You should issue a valid SSL certificate that validates the public domain that points to your home.
-- Like `home.example.com`, this will only be visible and used by servers to protect traffic from AWS Cloudfront to your origin (home).
-- Not `photos.example.com` if that is the subdomain you want users to use, that will be issued and managed by AWS Cloudfront.
+- Example: `home.example.com`, this will only be visible and used by AWS Cloudfront to connect securely to your origin (home).
+- No need to use certbot for `photos.example.com` (if that is the subdomain you want users to use), that cert will be issued and managed by AWS Cloudfront.
 
 Once issued a valid cert update `immich.conf` cert paths.
 

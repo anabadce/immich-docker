@@ -84,14 +84,15 @@ docker compose logs --follow
 
 - Understand that exposing your local server and your local photos to the public Internet is risky and you accept all responsability.
 
-## TODO
-
-- Automate update of trusted proxy list
-- Automate Immich update process
-  - Postgress and Redis image versions are fixed
-- Manual update
+## Manual update
 ```
 docker compose pull
 docker compose down
 docker compose up -d --build
 ```
+
+## TODO
+
+- Automate update of trusted proxy list
+- Automate Immich update process
+  - Postgress and Redis image versions are fixed

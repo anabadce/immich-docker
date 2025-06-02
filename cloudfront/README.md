@@ -37,6 +37,7 @@ aws sso login --profile my-profile
 
 - FREE: Issue an SSL certificate using ACM (AWS Certificate Manager)
   - Ensure it is in US East (N. Virginia) Region (us-east-1).
+  - Validate the Certificate with DNS.
 - FREE: Create Cloudfront distribution
   - Alternate domain names must contain your chosen domain and the certificate issued
   - Origin:
