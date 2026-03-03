@@ -96,10 +96,5 @@ services:
       - ${LETSENCRYPT_DATA}:/etc/letsencrypt
     restart: always
 
-  # httpbin:
-  #   container_name: immich-httpbin
-  #   image: kennethreitz/httpbin
-  #   restart: always
-
 volumes:
   model-cache:

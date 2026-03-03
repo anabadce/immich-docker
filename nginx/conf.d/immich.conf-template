@@ -44,6 +44,9 @@ server {
   }
 
   location / {
+    # CDN restrictions
+    include conf.d/cdn-location.include;
+
     return 308 https://$host$request_uri;
   }
 }
@@ -56,7 +59,7 @@ server {
 
   location / {
     add_header Content-Type text/plain;
-    return 200 "Nope.";
+    return 418 "Nope.";
   }
 }
 
